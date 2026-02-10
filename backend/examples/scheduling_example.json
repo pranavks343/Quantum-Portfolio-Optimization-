@@ -1,0 +1,73 @@
+{
+  "problem_type": "scheduling",
+  "tasks": [
+    {
+      "id": "task_1",
+      "name": "Design Phase",
+      "duration": 5.0,
+      "priority": 3,
+      "dependencies": [],
+      "resource_requirements": {
+        "designer": 2.0
+      },
+      "deadline": 10.0,
+      "metadata": {}
+    },
+    {
+      "id": "task_2",
+      "name": "Development Phase",
+      "duration": 10.0,
+      "priority": 5,
+      "dependencies": ["task_1"],
+      "resource_requirements": {
+        "developer": 3.0
+      },
+      "deadline": 25.0,
+      "metadata": {}
+    },
+    {
+      "id": "task_3",
+      "name": "Testing Phase",
+      "duration": 4.0,
+      "priority": 4,
+      "dependencies": ["task_2"],
+      "resource_requirements": {
+        "tester": 2.0
+      },
+      "deadline": 30.0,
+      "metadata": {}
+    },
+    {
+      "id": "task_4",
+      "name": "Documentation",
+      "duration": 3.0,
+      "priority": 2,
+      "dependencies": ["task_1"],
+      "resource_requirements": {
+        "writer": 1.0
+      },
+      "deadline": 20.0,
+      "metadata": {}
+    }
+  ],
+  "resources": {
+    "designer": 2.0,
+    "developer": 3.0,
+    "tester": 2.0,
+    "writer": 1.0
+  },
+  "constraints": [
+    {
+      "name": "max_concurrent_tasks",
+      "expression": "concurrent_tasks",
+      "operator": "<=",
+      "value": 3.0,
+      "description": "Maximum 3 tasks can run concurrently"
+    }
+  ],
+  "objective": "minimize_makespan",
+  "metadata": {
+    "description": "Example project scheduling problem",
+    "created_at": "2026-01-30"
+  }
+}

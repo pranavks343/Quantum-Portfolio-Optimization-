@@ -1,0 +1,36 @@
+problem_type: portfolio_selection
+items:
+  - id: stock_1
+    name: Tech Stock A
+    expected_return: 0.12
+    risk_score: 0.25
+    cost: 1000.0
+    category: technology
+  - id: stock_2
+    name: Healthcare Stock B
+    expected_return: 0.08
+    risk_score: 0.15
+    cost: 1500.0
+    category: healthcare
+  - id: stock_3
+    name: Energy Stock C
+    expected_return: 0.15
+    risk_score: 0.30
+    cost: 800.0
+    category: energy
+budget: 5000.0
+constraints:
+  - name: max_risk
+    expression: weighted_risk
+    operator: "<="
+    value: 0.20
+    description: Portfolio risk must not exceed 20%
+  - name: min_tech_allocation
+    expression: tech_weight
+    operator: ">="
+    value: 0.20
+    description: At least 20% must be in technology
+objective: maximize_return
+metadata:
+  description: Example portfolio optimization problem (YAML format)
+  created_at: "2026-01-30"
